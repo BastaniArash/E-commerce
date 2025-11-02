@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@layer base {
+  :root {
+    --color-pink-primary: #e99cbf;
+    --color-pink-secondry: #831747;
+    --color-white: #fff;
+    --color-black: #000;
+    --color-bg-dark: #0f0f10;
+    --color-gray: #d4d4d4;
+    --color-gray-card: #b1b5b8;
+    --color-gray-primary: #1f2937;
+    --color-gray-secondary: #9ca3af;
+    --color-gray-textArea: #141516;
+    --button-primary: #db2777;
+    --color-gray-lite: #eeeff1;
+    --color-darkGray-bgCard: #303233;
+    --color-sending-button: #00b8d9;
+    --color-success-button: #22c55e;
+    --color-success-button-hover: #28e46d;
+    --color-notSent-button: #ffc400e1;
+    --color-isDelivered-status: #b71d18;
+    --color-bg-dark-status-tape: #1f2937;
+    --color-bg-light-status-tape: #e6e8eb;
+  }
+}
+@font-face {
+  font-family: 'Yekan';
+  src: url('../src/assets/fonts/IRANYekanX-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Vazir';
+  src: url('../src/assets/fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Yekan';
+}
+
+.mySwiper {
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+}
+
+.product-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f9f9f9;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-slide img {
+  width: 100%;
+  height: 300px; /* Adjust as needed */
+  object-fit: cover;
+}
+
+.product-details {
+  padding: 20px;
+  text-align: center;
+}
+
+.product-details h2 {
+  margin: 0 0 10px;
+}
+
+.product-details p {
+  margin: 5px 0;
+  color: #555;
+}
+#app {
+  height: 100%;
+}
+html,
+body {
+  @apply bg-[var(--color-white)] text-[var(--color-bg-dark)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)] transition-colors duration-300;
+
+  position: relative;
+  height: 100%;
+}
+
+body {
+  font-size: 14px;
+  color: #fff;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #444;
+
+  /* Center slide text vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swiper {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
