@@ -41,7 +41,7 @@ api.interceptors.response.use(
       } else if (status >= 500) {
         toast.error("خطا در سرور!");
       } else {
-        toast.error(error.response.data.message || "خطای ناشناخته!");
+        toast.error(error.response.data?.message || "خطای ناشناخته!");
       }
     } else {
       toast.error("ارتباط با سرور برقرار نشد!");
