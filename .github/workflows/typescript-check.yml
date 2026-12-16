@@ -56,3 +56,12 @@ jobs:
           path: |
             package.json
             package-lock.json
+      - name: Export candidate manifests for review
+        if: success()
+        run: |
+          echo CANDIDATE_PACKAGE_BEGIN
+          cat package.json
+          echo CANDIDATE_PACKAGE_END
+          echo CANDIDATE_LOCK_BEGIN
+          cat package-lock.json
+          echo CANDIDATE_LOCK_END
