@@ -1,3 +1,4 @@
+import type { Product } from "../types/product";
 import { useEffect, useState } from "react";
 import { FaStar, FaRegHeart } from "react-icons/fa";
 import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
@@ -25,7 +26,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
   const [countInStock, setCountInStock] = useState("");
   const [numReviews, setnumReviews] = useState("");
   const [brand, setBrand] = useState("");
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState<Product | null>(null);
   const { addToCart, cart } = useCartContext();
   useEffect(() => {
     const fetchProduct = async (id: string) => {
@@ -61,7 +62,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
     : 0;
 
   const handleCartSubmit = () => {
-    addToCart(product);
+    if (product && Number.isFinite(Number(product.price))) addToCart({ ...product, price: Number(product.price) });
   };
 
   const { addToFav, fav } = useFavContext();
@@ -70,7 +71,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
   console.log(isInFav);
 
   const handleFavorites = () => {
-    addToFav(product);
+    if (product) addToFav(product);
   };
 
   return (
