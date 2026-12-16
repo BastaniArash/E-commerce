@@ -11,7 +11,8 @@ const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem("cartContext");
-      return saved ? JSON.parse(saved) : [];
+      const parsed: unknown = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch (error) {
       console.error("Error loading cart from localStorage:", error);
       return [];
@@ -73,9 +74,6 @@ const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   useEffect(() => {
     localStorage.setItem("cartContext", JSON.stringify(cart));
   }, [cart]);
-  useEffect(() => {
-    localStorage.setItem("checkout", JSON.stringify(checkoutInfo));
-  }, [checkoutInfo]);
   return (
     <CartContext.Provider
       value={{
