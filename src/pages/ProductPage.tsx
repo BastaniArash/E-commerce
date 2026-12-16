@@ -3,7 +3,9 @@ import { useParams } from "react-router-dom";
 import ProductPageQuoteForm from "../components/ProductPageQuoteForm";
 
 const ProductPage = () => {
-  const { productId : id } = useParams<{ id: string }>();
+  const { productId : id } = useParams<{ productId: string }>();
+
+  if (!id) return null;
 
   return (
     <div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAuthSession } from "../context/authSession";
 import { FiHome, FiLogIn, FiShoppingCart } from "react-icons/fi";
 import { CiShop } from "react-icons/ci";
 import { FaHeart, FaUserPlus } from "react-icons/fa";
@@ -9,7 +10,7 @@ import UserDropDown from "../components/UI/UserDropDown";
 export default function RightSidebar() {
   const [expanded, setExpanded] = useState(false);
 
-  const isAdmin = localStorage.getItem("isAdmin");
+  const session = useAuthSession();
 
   const navItemsTop = [
     { id: "/home", title: "صفحه اصلی", icon: <FiHome size={20} /> },
@@ -74,7 +75,7 @@ export default function RightSidebar() {
       </nav>
 
       <div className="p-3">
-        {!isAdmin && (
+        {session === "guest" && (
           <ul className="flex flex-col gap-1">
             {navItemsBottom.map((it) => (
               <li key={it.id}>
@@ -97,8 +98,8 @@ export default function RightSidebar() {
           </ul>
         )}
 
-        {isAdmin === "true" && <AdminDropDown />}
-        {isAdmin === "false" && <UserDropDown />}
+        {session === "admin" && <AdminDropDown />}
+        {session === "user" && <UserDropDown />}
       </div>
     </aside>
   );

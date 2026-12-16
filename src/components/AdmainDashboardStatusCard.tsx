@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 type AdminDashboardCardProps = {
   id: number;
-  icon: string;
+  icon: ReactNode;
   title: string;
-  data: string;
+  data: number | null;
   word: string;
 };
 
@@ -14,7 +15,7 @@ const AdmainDashboardStatusCard = ({ icon, title, data , word }: AdminDashboardC
         <div className="text-xl text-black dark:text-white">{title}</div>
       </div>
 
-      <div className="text-left text-[var(--button-primary)] text-xl pl-2.5">{data} {word}</div>
+      <div className="text-left text-[var(--button-primary)] text-xl pl-2.5">{data ?? "—"} {word}</div>
     </div>
   );
 };

@@ -1,20 +1,18 @@
-import { useState } from "react";
 import TextArea from "./UI/TextArea";
 import addProductReview from "../api/requests/addComment";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
-export default function SingleProductsAddComment({ currentProductId }) {
+export default function SingleProductsAddComment({ currentProductId }: { currentProductId: string }) {
   const {
     register,
     handleSubmit,
     reset,
     control,
-    formState: { errors },
-  } = useForm();
+  } = useForm<{ rating: string; comment: string }>();
   const id = currentProductId;
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: { rating: string; comment: string }) => {
     const res = await addProductReview(id, {
       rating: data.rating,
       comment: data.comment,

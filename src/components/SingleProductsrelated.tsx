@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { productData } from "./productData";
+import type { Product } from "../types/product";
 import ProductCard from "./UI/ProductCard";
 import getProductCategory from "../api/requests/productCategory";
 import getSingleProducts from "../api/requests/singleProduct";
 import { getAllProducts } from "../api/requests/products";
 
-const SingleProductsRelated = ({ currentProductId }) => {
+const SingleProductsRelated = ({ currentProductId }: { currentProductId: string }) => {
   const [currentCategory, setCurrentCategory] = useState("");
-  const [allProduct, setAllProduct] = useState([]);
+  const [allProduct, setAllProduct] = useState<Product[]>([]);
   useEffect(() => {
-    const fetchCategoryFromProduct = async (productId) => {
+    const fetchCategoryFromProduct = async (productId: string) => {
       try {
         const productData = await getSingleProducts(productId);
 
@@ -44,7 +44,7 @@ const SingleProductsRelated = ({ currentProductId }) => {
   }, [currentProductId]);
   const filteredProductsByCategory = allProduct.filter(
     (item) =>
-      item.category?._id === currentCategory && item._id !== currentProductId
+      (typeof item.category === 'string' ? item.category : item.category?._id) === currentCategory && item._id !== currentProductId
   );
   useEffect(() => {
     console.log("current prdct detail", currentCategory);
@@ -53,7 +53,7 @@ const SingleProductsRelated = ({ currentProductId }) => {
 
     const filteredProductsByCategory = allProduct.filter(
       (item) =>
-        item.category?._id === currentCategory && item._id !== currentProductId
+        (typeof item.category === 'string' ? item.category : item.category?._id) === currentCategory && item._id !== currentProductId
     );
 
     console.log("filtered data", filteredProductsByCategory);
@@ -79,9 +79,8 @@ const SingleProductsRelated = ({ currentProductId }) => {
               productId={product._id}
               productName={product.name}
               productImg={product.image}
-              productPrice={product.price}
-              productIsFavorited={product.isFavorited}
-              productTag={product.tag}
+              productPrice={Number(product.price)}
+              productIsFavorited={product.isFavorited ?? false}
             />
           ))}
       </div>

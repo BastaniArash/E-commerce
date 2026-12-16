@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import ProductCard from "../components/UI/ProductCard";
 import { useFavContext } from "../context/useFavContext";
 const FavoritePage = () => {
@@ -23,7 +22,7 @@ const FavoritePage = () => {
             productId={product._id}
             productName={product.name}
             productImg={product.image}
-            productPrice={product.price}
+            productPrice={Number(product.price)}
             productIsFavorited={true}
             onFavoriteClick={() => addToFav(product)}
           />

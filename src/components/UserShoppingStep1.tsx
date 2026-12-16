@@ -20,7 +20,6 @@ const UserShoppingStep1 = ({
   handleCityChange,
   handleCountryChange,
   handlePostcodeChange,
-  step,
   setStep,
   address,
   city,

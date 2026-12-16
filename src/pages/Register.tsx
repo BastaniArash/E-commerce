@@ -1,4 +1,4 @@
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
 import Button from "../components/UI/Button";
@@ -32,23 +32,23 @@ const Register = () => {
     }
 
     try {
-      const response = await api.post("/users", {
+      await api.post("/users", {
         username: data.username,
         email: data.email,
         password: data.password,
         confirm_Password: data.repassword,
       });
-      console.log(response);
+
 
       navigate("/login");
       toast.success("ثبت نام با موفقیت انجام شد :)")
-    } catch (err) {
+    } catch {
       toast.error("خطا در ورود :( لطفاً مجدداً تلاش کنید");
     }
   };
 
-  const onInvalid = (formErrors) => {
-    Object.entries(formErrors).forEach(([key, err]) => {
+  const onInvalid = (formErrors: FieldErrors<RegisterFormData>) => {
+    Object.entries(formErrors).forEach(([, err]) => {
       const msg = err?.message ?? "فیلد نامعتبر";
       toast.error(msg);
     });
@@ -98,7 +98,7 @@ const Register = () => {
             render={({ field }) => (
               <Input
                 {...field}
-                type="text"
+                type="email"
                 label="ایمیل"
                 placeholder="ایمیل خود را وارد کنید"
                 className="w-full"

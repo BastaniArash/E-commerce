@@ -5,14 +5,14 @@ import { getAllProductsPagination } from "../api/requests/products";
 import HandlePagePagination from "../components/handlePagePagination";
 import { getListCategory } from "../api/requests/filter";
 import Input from "../components/UI/Input";
-import { DiVim } from "react-icons/di";
+import type { Product, Category } from "../types/product";
 
 export default function UserShopPage() {
-  const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [price, setPrice] = useState("");
-  const [filterOption, setFilterOption] = useState([]);
+  const [filterOption, setFilterOption] = useState<Category[]>([]);
   const [page, setPage] = useState(1);
   const size = 6;
 
@@ -47,14 +47,14 @@ export default function UserShopPage() {
     if (selectedCategories.length > 0) {
       result = result.filter((item) => {
         const categoryId =
-          item.category?._id || item.category?.id || item.category;
-        return selectedCategories.includes(categoryId);
+          typeof item.category === "string" ? item.category : item.category?._id ?? item.category?.id;
+        return categoryId !== undefined && selectedCategories.includes(categoryId);
       });
     }
 
     if (price) {
       const priceValue = Number(price);
-      result = result.filter((item) => item.price <= priceValue);
+      result = result.filter((item) => Number(item.price) <= priceValue);
     }
 
     setFilteredProducts(result);
@@ -155,7 +155,7 @@ export default function UserShopPage() {
               brand={product.brand}
               price={product.price}
               description={product.description}
-              categoryId={product.category}
+              categoryId={typeof product.category === "string" ? product.category : product.category?._id}
             />
           ))}
         </div>

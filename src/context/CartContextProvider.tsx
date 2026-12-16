@@ -1,33 +1,27 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { CartContext } from "./cartContext";
+import { CartContext, type CartItem, type CheckoutInfo } from "./cartContext";
 import toast from "react-hot-toast";
 
 interface CartProviderProps {
   children: ReactNode;
 }
 
-type CartItem = {
-  _id: string;
-  name: string;
-  price: number;
-  image: string;
-  orderedQuantity: number;
-};
 
 const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem("cartContext");
-      return saved ? JSON.parse(saved) : [];
+      const parsed: unknown = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch (error) {
       console.error("Error loading cart from localStorage:", error);
       return [];
     }
   });
 
-  const [checkoutInfo, setCheckoutInfo] = useState(null);
+  const [checkoutInfo, setCheckoutInfo] = useState<CheckoutInfo | null>(null);
 
-  const addToCart = (product) => {
+  const addToCart = (product: Omit<CartItem, "orderedQuantity">) => {
     const exists = cart.find((item) => item._id === product._id);
     if (exists) {
       setCart((prevCart) =>
@@ -80,9 +74,6 @@ const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   useEffect(() => {
     localStorage.setItem("cartContext", JSON.stringify(cart));
   }, [cart]);
-  useEffect(() => {
-    localStorage.setItem("checkout", JSON.stringify(checkoutInfo));
-  }, [checkoutInfo]);
   return (
     <CartContext.Provider
       value={{

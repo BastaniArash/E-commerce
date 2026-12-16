@@ -91,6 +91,7 @@ const UserCheckout = () => {
         </table>
       </div>
       <CheckoutDetails
+        isDelivered={false}
         OrderNumber="123456"
         name="ممد"
         email="mmd@example.com"

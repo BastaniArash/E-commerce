@@ -1,5 +1,6 @@
 type filterOption = {
-  filterId: number;
+  filterId: string;
+  isChecked: boolean;
   brand: string;
   onCategoryChange: (category: string) => void;
 };
@@ -9,10 +10,8 @@ const FilterUserShop = ({
   brand,
   isChecked,
   onCategoryChange,
-}: filterOption[]) => {
-  const handleChange = (e) => {
-    onCategoryChange(e.target.value);
-  };
+}: filterOption) => {
+
 
   return (
     <div className="flex justify-between w-[70%]  mr-3 mt-2 " key={filterId}>
@@ -30,7 +29,6 @@ const FilterUserShop = ({
                  before:content-['✔'] before:absolute before:inset-0 before:flex 
                  before:items-center before:justify-center before:text-white 
                  before:opacity-0 checked:before:opacity-100"
-          onChange={handleChange}
           checked={isChecked} 
           onChange={() => onCategoryChange(filterId)}
         />

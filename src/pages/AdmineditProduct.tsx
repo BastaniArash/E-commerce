@@ -1,3 +1,4 @@
+import getProductCategory from "../api/requests/productCategory";
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { useForm } from 'react-hook-form';
@@ -132,7 +133,7 @@ export default function AdminEditProduct() {
       console.log('🟢 [onSubmit] selectedFile:', selectedFile);
       console.log('🟢 [onSubmit] originalImage:', originalImage);
 
-      let dataToUpdate: any = { ...data };
+      const dataToUpdate: Record<string, string | number | Blob> = { ...data };
 
       // فقط اگر کاربر عکس جدید انتخاب کرده باشد، آپلود کن
       if (isImageChanged && selectedFile instanceof File) {

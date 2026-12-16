@@ -1,4 +1,3 @@
-import React from "react";
 type handlePagePaginationProps = {
   page: number;
   totalPages: number;

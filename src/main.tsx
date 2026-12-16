@@ -1,16 +1,29 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
-import App from "./App.tsx";
-import FavProvider from "./context/FavContectProvider.tsx";
-import CartProvider from "./context/CartContextProvider.tsx";
+import { clearAuthSession, setAuthSession } from "./context/authSession";
+import api from "./api/axios";
+import AccountProviders from "./context/AccountProviders";
 
-createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
-    <FavProvider>
-      <CartProvider>
-        <App />
-      </CartProvider>
-    </FavProvider>
-  </BrowserRouter>
-);
+
+async function bootstrap() {
+  if (localStorage.getItem("id")) {
+    try {
+      const { data } = await api.get("/users/profile", { timeout: 10000 });
+      const id = data?._id ?? data?.id;
+      if (typeof id !== "string" || !id || id !== localStorage.getItem("id")) {
+        clearAuthSession();
+      } else {
+        setAuthSession(id, data.isAdmin === true || data.isAdmin === "true");
+      }
+    } catch {
+      clearAuthSession();
+    }
+  } else {
+    clearAuthSession();
+  }
+  createRoot(document.getElementById("root")!).render(
+    <BrowserRouter><AccountProviders /></BrowserRouter>
+  );
+}
+void bootstrap();

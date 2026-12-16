@@ -8,7 +8,7 @@ function ProductQuantitySelector() {
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newQuantity = Number(e.target.value);
     setQuantity(newQuantity);
-    setQuantity(newQuantity);
+  };
 
     return (
       <div
@@ -51,7 +51,6 @@ function ProductQuantitySelector() {
         </p>
       </div>
     );
-  };
 }
 
 export default ProductQuantitySelector;
