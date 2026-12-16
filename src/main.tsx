@@ -1,16 +1,10 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
-import App from "./App.tsx";
-import FavProvider from "./context/FavContectProvider.tsx";
-import { useAccountKey, clearAuthSession, setAuthSession } from "./context/authSession";
+import { clearAuthSession, setAuthSession } from "./context/authSession";
 import api from "./api/axios";
-import CartProvider from "./context/CartContextProvider.tsx";
+import AccountProviders from "./context/AccountProviders";
 
-function AccountProviders() {
-  const account = useAccountKey();
-  return <FavProvider key={account}><CartProvider><App /></CartProvider></FavProvider>;
-}
 
 async function bootstrap() {
   if (localStorage.getItem("id")) {
