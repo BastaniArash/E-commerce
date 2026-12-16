@@ -1,6 +1,6 @@
-import React from "react";
+import type { ChangeEventHandler } from "react";
 
-const TextArea = ({ label, placeholder, value, onChange }) => {
+const TextArea = ({ label, placeholder, value, onChange }: { label?: string; placeholder?: string; value?: string; onChange?: ChangeEventHandler<HTMLTextAreaElement> }) => {
   return (
     <div className="flex flex-col w-full">
       {label && <label className="mb-2 text-gray-300">{label}</label>}
