@@ -1,14 +1,15 @@
+import type { ProductReview } from "../types/product";
 import { useEffect, useState } from "react";
 import CommentsShowCard from "./UI/CommentsShowCard";
 import getSingleProducts from "../api/requests/singleProduct";
-const SingleProductsshowComments = ({ currentProductId  }) => {
-  const [comments, setComments] = useState([]);
+const SingleProductsshowComments = ({ currentProductId }: { currentProductId: string }) => {
+  const [comments, setComments] = useState<ProductReview[]>([]);
 
   useEffect(() => {
     const realComments = async () => {
       const data = await getSingleProducts(currentProductId);
       const commentsArray = data.reviews;      
-      setComments(commentsArray);
+      setComments(Array.isArray(commentsArray) ? commentsArray : []);
     };
     realComments();
   }, [currentProductId]);
