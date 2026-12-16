@@ -1,3 +1,4 @@
+import type { ChangeEvent, FormEvent } from "react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
@@ -12,7 +13,7 @@ export default function UserProfileUpdate() {
     confirmPassword: "",
   });
   
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -37,7 +38,7 @@ export default function UserProfileUpdate() {
   }, []);
 
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
