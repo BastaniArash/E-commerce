@@ -5,7 +5,7 @@ import type { Product, Category } from "../types/product";
 
 export const demoMode = import.meta.env.VITE_APP_DEMO === "true" || !import.meta.env.VITE_APP_BASE_URL;
 const categories: Category[] = [{ _id: "phones", name: "Phones" }, { _id: "computers", name: "Computers" }, { _id: "accessories", name: "Accessories" }];
-let products: Product[] = productData.map((p, i) => ({
+const products: Product[] = productData.map((p, i) => ({
   _id: String(p.id), name: p.productName, image: p.sourceImage, price: p.price,
   brand: p.productName.split(" ")[0], description: p.description ?? "", category: categories[i < 2 ? 0 : i < 4 ? 1 : 2]._id,
   date: p.updatedAt, updatedAt: p.updatedAt, quantity: p.stock, countInStock: p.stock, rating: p.rating, numReviews: 0,
@@ -49,10 +49,7 @@ export const demoAdapter: AxiosAdapter = async config => {
     if (path === "/orders") return respond([]);
     if (path === "/orders/total-sales") return respond({ totalSales: 0 });
     if (path === "/orders/total-sales-by-date") return respond([]);
-    if (path.startsWith("/products/") && method === "delete") {
-      products = products.filter(p => p._id !== path.split("/")[2]);
-      return respond({});
-    }
+
   }
   return fail(400, "This operation is not available in the read-only portfolio demo");
 };
