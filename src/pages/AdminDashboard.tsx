@@ -8,18 +8,11 @@ import { getTotalCustomers } from "../api/requests/AdminDashboard";
 import { getTotalOrders } from "../api/requests/AdminDashboard";
 import toast from "react-hot-toast";
 
-interface DashboardCardData {
-  id: number;
-  icon: SVGRectElement;
-  title: string;
-  data: number;
-  word: string;
-}
 const AdminDashboard = () => {
 
-  const[sales , setSales] = useState(null)
-  const[customers , setCustomers] = useState(null)
-  const[orders , setOrders] = useState(null)
+  const[sales , setSales] = useState<number | null>(null)
+  const[customers , setCustomers] = useState<number | null>(null)
+  const[orders , setOrders] = useState<number | null>(null)
 
   const admainDashboardCardDatas = [
     { id: 1, icon: <FaDollarSign />, title: "فروش کل", data: sales, word: "تومان" },
