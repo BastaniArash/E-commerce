@@ -3,15 +3,7 @@ import toast from "react-hot-toast";
 import AdminProductCard from "../components/AdminProductCard";
 import { getAllProductsPagination } from "../api/requests/products";
 
-interface Product {
-  _id: string;
-  image: string;
-  title: string;
-  brand: string;
-  price: string;
-  description: string;
-  date: string;
-}
+import type { Product } from "../types/product";
 
 const AdminAllProducts: React.FC = () => {
 
