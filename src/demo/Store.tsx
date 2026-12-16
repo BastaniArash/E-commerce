@@ -9,8 +9,8 @@ import {
   Navigate,
 } from "react-router-dom";
 import { FiHeart, FiShoppingBag, FiUser, FiLayers } from "react-icons/fi";
-import { reset, message, snapshot, type Data, type Run } from "./client";
-import { key, type Item } from "./model";
+import { api, reset, message, snapshot, type Data, type Run } from "./client";
+import { key, type Account, type Item } from "./model";
 import { Catalog, Detail } from "./Catalog";
 import { Identity, Orders } from "./Account";
 import "./store.css";
@@ -144,6 +144,20 @@ export default function Store() {
           </Link>
         </nav>
       </header>
+      <aside className="portfolio-banner" aria-label="Portfolio demo">
+        <span><strong>Portfolio Demo</strong> · Simulated store, no real payments</span>
+        <button type="button" disabled={busy} onClick={() => {
+          if (account?.isAdmin) { navigate("/admin/dashboard"); return; }
+          void run(async () => {
+            const { data: admin } = await api.post<Account>("/users/auth", { email: "admin@example.test", password: "demo123" });
+            localStorage.setItem("relay.account", admin.id);
+            localStorage.removeItem("relay.bag");
+            localStorage.removeItem("relay.saved");
+            setBag({});
+            setSaved([]);
+          }, "/admin/dashboard");
+        }}>Explore admin demo</button>
+      </aside>
       {error && (
         <div className="toast" role="alert">
           {error} <button onClick={() => setError("")}>Dismiss</button>
@@ -250,7 +264,9 @@ export default function Store() {
         </Suspense>
       </main>
       <footer>
-        Portfolio demo · Data stays in this browser · No real purchases{" "}
+        <span>Built by Arash Bastani · Front-End Developer</span>{" "}
+        <a href="https://github.com/BastaniArash/E-commerce" target="_blank" rel="noopener noreferrer">View source on GitHub</a>{" "}
+        <span>Portfolio demo · Data stays in this browser · No real purchases</span>{" "}
         <button onClick={reset}>Reset demo</button>
       </footer>
     </>
