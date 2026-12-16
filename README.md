@@ -168,7 +168,7 @@ flowchart TD
 - Node.js 22.12+ recommended
 - npm
 - Git
-- Access to a compatible backend API
+- Backend API is optional for the portfolio demo
 
 ### 1. Clone the repository
 
@@ -191,7 +191,11 @@ Create or update a `.env.local` file in the project root.
 VITE_APP_BASE_URL=https://your-backend-api-url
 ```
 
-Replace the example URL with your actual backend API URL.
+For the standalone demo, omit the backend URL or set `VITE_APP_DEMO=true`.
+
+Demo accounts: `customer@example.test` and `admin@example.test`, both with password `demo123`. These are fictional accounts; never enter real credentials. The demo currently supports browsing and basic dashboard reads, not real payments or complete CRUD.
+
+For API mode, replace the example URL with your actual backend API URL.
 
 The application requires a compatible backend API for
 authentication, products, orders, and dashboard data.
