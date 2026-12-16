@@ -28,8 +28,7 @@ export default function UserProfileUpdate() {
           password: "",
           confirmPassword: "",
         });
-      } catch (error) {
-        console.error("Error fetching profile:", error);
+      } catch {
         toast.error("خطا در بارگذاری پروفایل ⚠️");
       }
     };
@@ -47,18 +46,17 @@ export default function UserProfileUpdate() {
     }
 
     try {
-      const updatedUser = await updateUserProfile({
+      await updateUserProfile({
         username: formData.name,
         email: formData.email,
         password: formData.password,
       });
 
       toast.success("پروفایل با موفقیت بروز شد ✅");
-      console.log("Updated user:", updatedUser);
 
 
-    } catch (error) {
-      console.error("Error updating profile:", error);
+
+    } catch {
       toast.error("خطا در بروز رسانی پروفایل ⚠️");
     }
   };
