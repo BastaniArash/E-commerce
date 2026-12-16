@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import AdminUsersTableRow from "../components/AdminUsersTableRow";
 import { getAdminAllUsers } from "../api/requests/allUsers";
-import HandlePagePagination from "../components/HandlePagePagination";
+import HandlePagePagination from "../components/handlePagePagination";
 import { deleteUserApi } from "../api/requests/deleteUser";
 import toast from "react-hot-toast";
 import { changeRoll } from "../api/requests/changeRoll";
 
 const AdminUsersTable = () => {
-  const [users, setUsers] = useState<any[]>([]);
+  const [users, setUsers] = useState<{ _id: string; username: string; email: string; isAdmin: boolean }[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const usersPerPage = 10;
 
