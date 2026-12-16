@@ -1,15 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
+import type { FavoriteProduct } from "../types/product";
 import { FavContext } from "./FavContext";
 import toast from "react-hot-toast";
 
-const FavProvider = ({ children }) => {
+const FavProvider = ({ children }: { children: ReactNode }) => {
 
-  const [fav, setFav] = useState(() => {
+  const [fav, setFav] = useState<FavoriteProduct[]>(() => {
+    try {
     const saved = localStorage.getItem("FavContext");
-    return saved ? JSON.parse(saved) : [];
+    const parsed: unknown = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
   });
 
-  const addToFav = (product) => {
+  const addToFav = (product: FavoriteProduct) => {
     const exists = fav.some((item) => item._id === product._id);
 
     if (exists) {

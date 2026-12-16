@@ -1,8 +1,8 @@
 ///create by mohammad ariani///
 import { Link } from "react-router-dom";
 
-const AdminOrdersTableRow = ({ order }) => {
-  const getPaymentStatusClasses = (status) => {
+const AdminOrdersTableRow = ({ order }: { order: { id: string | number; image: string; name: string; date: string; user: string; price: string | number; paymentStatus: string; shippingStatus: string } }) => {
+  const getPaymentStatusClasses = (status: string) => {
     switch (status) {
       case "پرداخت شده":
         return "bg-green-600 text-white";
@@ -13,7 +13,7 @@ const AdminOrdersTableRow = ({ order }) => {
     }
   };
 
-  const getShippingStatusClasses = (status) => {
+  const getShippingStatusClasses = (status: string) => {
     switch (status) {
       case "در حال ارسال":
         return "bg-blue-600 text-white";

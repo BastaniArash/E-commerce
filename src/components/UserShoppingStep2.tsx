@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import { useState } from "react";
 import ShoppingProgressTableRow from "./ShoppingProgressTableRow";
 import Button from "./UI/Button";
@@ -5,11 +6,11 @@ import { useNavigate } from "react-router-dom";
 import { useCartContext } from "../context/useCartContext";
 import toast from "react-hot-toast";
 import { makeOrder } from "../api/requests/orderUser";
-const UserShoppingStep2 = ({ address, city, postcode }) => {
+const UserShoppingStep2 = ({ address, city, postcode }: { address: string; city: string; postcode: string }) => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const { cart, checkoutInfo, clearCart } = useCartContext();
+  const { cart, clearCart } = useCartContext();
 
   const shippingCost: number = 10000;
   const taxRate = 0.09; // 9% مالیات
@@ -52,11 +53,9 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
         },
       };
 
-      console.log("📤 Sending order data:", orderData);
 
-      const response = await makeOrder(orderData);
+      await makeOrder(orderData);
 
-      console.log("✅ Order response:", response);
       toast.success("سفارش با موفقیت ثبت شد!");
 
       clearCart();
@@ -65,10 +64,10 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
       console.error("❌ Error making order:", error);
 
       // بهتر handling کردن خطاها
-      if (error.response) {
+      if (isAxiosError(error) && error.response) {
         const errorMessage = error.response.data?.message || "خطا در ثبت سفارش";
         toast.error(`مشکل: ${errorMessage}`);
-      } else if (error.request) {
+      } else if (isAxiosError(error) && error.request) {
         toast.error("مشکل در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
       } else {
         toast.error("مشکلی در ثبت سفارش پیش آمد!");

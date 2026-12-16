@@ -1,18 +1,11 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { CartContext } from "./cartContext";
+import { CartContext, type CartItem, type CheckoutInfo } from "./cartContext";
 import toast from "react-hot-toast";
 
 interface CartProviderProps {
   children: ReactNode;
 }
 
-type CartItem = {
-  _id: string;
-  name: string;
-  price: number;
-  image: string;
-  orderedQuantity: number;
-};
 
 const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -25,9 +18,9 @@ const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     }
   });
 
-  const [checkoutInfo, setCheckoutInfo] = useState(null);
+  const [checkoutInfo, setCheckoutInfo] = useState<CheckoutInfo | null>(null);
 
-  const addToCart = (product) => {
+  const addToCart = (product: Omit<CartItem, "orderedQuantity">) => {
     const exists = cart.find((item) => item._id === product._id);
     if (exists) {
       setCart((prevCart) =>

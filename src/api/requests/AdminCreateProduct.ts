@@ -1,7 +1,7 @@
 import api from "../axios";
 import toast from "react-hot-toast";
 
-export const uploadimage = async (file) => {
+export const uploadimage = async (file: File) => {
     const formData = new FormData();
     formData.append("image",file)
     

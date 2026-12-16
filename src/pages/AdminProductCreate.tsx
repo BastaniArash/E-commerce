@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { toast } from "react-hot-toast";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { createProduct, uploadimage } from "../api/requests/AdminCreateProduct";
 import { allCategories } from "../api/requests/getAllCategories";
 import {useEffect } from "react";
@@ -24,7 +24,7 @@ type Category = {
 
 const AdminProductCreate = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
 
 
@@ -50,7 +50,7 @@ const AdminProductCreate = () => {
     register,
     reset,
     handleSubmit,
-    formState: { errors },
+    
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {    
@@ -98,10 +98,10 @@ const AdminProductCreate = () => {
 
 
 
-  const onError = (errors: any) => {
+  const onError = (errors: FieldErrors<FormData>) => {
     const errorMessages = Object.values(errors);
     errorMessages.forEach((error) => {
-      toast.error(error.message);
+      if (error?.message) toast.error(error.message);
     });
   };
 
@@ -109,13 +109,13 @@ const AdminProductCreate = () => {
 
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     
     if (!file) return;
     setSelectedFile(file);
 
     const reader = new FileReader();
-    reader.onload = () => setImagePreview(reader.result);
+    reader.onload = () => setImagePreview(typeof reader.result === "string" ? reader.result : null);
     reader.readAsDataURL(file);
     
   };

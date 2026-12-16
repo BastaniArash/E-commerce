@@ -1,3 +1,4 @@
+import type { ProductPageResponse } from "../../types/product";
 import api from "../axios";
 
 export const getAllProducts = async () => {
@@ -6,6 +7,6 @@ export const getAllProducts = async () => {
 };
 
 export const getAllProductsPagination = async (size = 6, page = 1) => {
-  const response = await api.get(`/products?size=${size}&page=${page}`);
+  const response = await api.get<ProductPageResponse>(`/products?size=${size}&page=${page}`);
   return response.data;
 };

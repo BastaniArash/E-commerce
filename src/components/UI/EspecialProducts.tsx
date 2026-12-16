@@ -1,3 +1,4 @@
+import type { Product } from "../../types/product";
 // ✍️
 import { useEffect, useState } from "react";
 import { getAllProducts } from "../../api/requests/products";
@@ -5,13 +6,13 @@ import ProductCard from "../UI/ProductCard";
 
 import toast from "react-hot-toast";
 import Spinner from "./Spinner";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import UserShopPage from "../../pages/UserShopPage";
 import Button from "./Button";
 import { useFavContext } from "../../context/useFavContext";
 const HomePageUserEspecialGrid = () => {
   const { fav, addToFav } = useFavContext();
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -63,19 +64,19 @@ const HomePageUserEspecialGrid = () => {
         {Array.isArray(products) &&
           products
             .slice(0, 4)
-            .map((product: any) => {
-              const isFavorite = fav?.some((item: any) => item._id === (product._id || product.id));
+            .map((product) => {
+              const isFavorite = fav?.some((item) => item._id === (product._id));
               
               return (
                 <ProductCard
-                  key={product._id || product.id}
-                  productId={product._id || product.id}
+                  key={product._id}
+                  productId={product._id}
                   productName={product.name}
                   productImg={product.image}
-                  productPrice={product.price}
+                  productPrice={Number(product.price)}
                   productIsFavorited={isFavorite || false}
                   onFavoriteClick={() => addToFav({
-                    _id: product._id || product.id,
+                    _id: product._id,
                     name: product.name,
                     image: product.image,
                     price: product.price,
@@ -90,19 +91,19 @@ const HomePageUserEspecialGrid = () => {
         {Array.isArray(products) &&
           products
             .slice(4, 6)
-            .map((product: any) => {
-              const isFavorite = fav?.some((item: any) => item._id === (product._id || product.id));
+            .map((product) => {
+              const isFavorite = fav?.some((item) => item._id === (product._id));
               
               return (
                 <ProductCard
-                  key={product._id || product.id}
-                  productId={product._id || product.id}
+                  key={product._id}
+                  productId={product._id}
                   productName={product.name}
                   productImg={product.image}
-                  productPrice={product.price}
+                  productPrice={Number(product.price)}
                   productIsFavorited={isFavorite || false}
                   onFavoriteClick={() => addToFav({
-                    _id: product._id || product.id,
+                    _id: product._id,
                     name: product.name,
                     image: product.image,
                     price: product.price,

@@ -12,16 +12,16 @@ import { getTotalSalesByDate } from "../api/requests/AdminDashboard";
 import toast from "react-hot-toast";
 
 const AdminDashboard = () => {
-  const [chartData, setChartData] = useState([]);
+  const [chartData, setChartData] = useState<{ month: string; sale: number }[]>([]);
 
   useEffect(() => {
     const fetchAdminDashboard = async () => {
       try {
-        const totalSalesByDateRes = await getTotalSalesByDate();
+        const totalSalesByDateRes: { _id: string; totalSales: number }[] = await getTotalSalesByDate();
 
         const sortedData = totalSalesByDateRes
           .slice(2, 8)
-          .sort((a, b) => new Date(a._id) - new Date(b._id))
+          .sort((a, b) => new Date(a._id).getTime() - new Date(b._id).getTime())
           .map((item) => ({
             month: item._id,
             sale: Math.round(item.totalSales),
@@ -37,7 +37,7 @@ const AdminDashboard = () => {
     fetchAdminDashboard();
   }, []);
 
-  const dataMax = Math.max(...chartData.map((item) => item.sales), 0);
+  const dataMax = Math.max(...chartData.map((item) => item.sale), 0);
 
   return (
     <div className="w-full max-w-[1500px] mx-auto pr-9 py-6">

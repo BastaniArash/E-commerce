@@ -1,11 +1,11 @@
 /////create by mohammad ariani asl///
 import { useEffect, useState } from 'react';
-import OrdersTableRow from './OrdersTableRow';
+import OrdersTableRow, { type OrderProps } from './OrdersTableRow';
 import { getOrderUserAllMine } from '../api/requests/orderUser';
 
 
 export default function UserOrders() {
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState<OrderProps[]>([]);
 
   useEffect(() => {
     const fetchAllOrderMine = async () => {
@@ -68,7 +68,7 @@ export default function UserOrders() {
 
             <tbody>
               {orders.length > 0 ? (
-                orders.map((order: any) => (
+                orders.map((order) => (
                   <OrdersTableRow
                     key={order._id}
                     order={order}
@@ -77,7 +77,7 @@ export default function UserOrders() {
               ) : (
                 <tr>
                   <td
-                    colSpan="7"
+                    colSpan={7}
                     className="py-6 text-gray-500"
                   >
                     هیچ سفارشی یافت نشد

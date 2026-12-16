@@ -1,6 +1,4 @@
-import { useState } from "react";
 import CartItem from "../components/CartItem";
-import Button from "../components/UI/Button";
 import { useCartContext } from "../context/useCartContext";
 import { Link } from "react-router-dom";
 export const UserCard = () => {

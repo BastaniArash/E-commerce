@@ -14,7 +14,7 @@ export interface UpdateUserProfileData {
 
 export const getUserProfile = async (): Promise<UserProfile> => {
   const response = await api.get("/users/profile");
-  const data = response.data as any;
+  const data = response.data as UserProfile & { name?: string };
 
   return {
     id: data.id,
@@ -27,7 +27,7 @@ export const updateUserProfile = async (
   userData: UpdateUserProfileData
 ): Promise<UserProfile> => {
   const response = await api.put("/users/profile", userData);
-  const data = response.data as any;
+  const data = response.data as UserProfile & { name?: string };
 
   return {
     id: data.id,
