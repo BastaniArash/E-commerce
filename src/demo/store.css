@@ -145,11 +145,11 @@ main {
   margin-bottom: 38px;
 }
 .hero img {
-  height: 170%;
+  height: 100%;
   width: 51%;
   object-fit: cover;
   position: absolute;
-  top: -35%;
+  top: 0;
   right: 0;
   z-index: -1;
   mask-image: linear-gradient(to right, transparent, #000 20%);
@@ -503,7 +503,7 @@ main > a:not(.solid) {
 }
 @media (min-width: 901px) {
   .hero img {
-    object-position: center 30%;
+    object-position: center 9%;
   }
 }
 @media (max-width: 360px) {
