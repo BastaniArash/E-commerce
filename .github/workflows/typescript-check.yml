@@ -1,9 +1,9 @@
 name: TypeScript checks
 on:
   push:
-    branches: [refactor/typescript]
+    branches: [master, refactor/security-auth, refactor/typescript]
   pull_request:
-    branches: [refactor/security-auth]
+    branches: [master, refactor/security-auth]
 permissions:
   contents: read
 jobs:
