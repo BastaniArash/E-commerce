@@ -1,30 +1,32 @@
+import { lazy, Suspense } from "react";
 import MainLayout from "./layout/MainLayout";
 import { Route, Routes } from "react-router";
-import HomePageUser from "./pages/HomePageUser";
-import ShoppingProgress from "./pages/shoppingProgress";
-import UserProfile from "./pages/UserProfile";
-import Login from "./pages/Login";
-import AdminDashboard from "./pages/AdminDashboard";
-import Register from "./pages/Register";
-import UserShopPage from "./pages/UserShopPage";
-import { UserCard } from "./pages/UserCart";
-import FavoritePage from "./pages/FavoritePage";
-import AdminUsersTable from "./pages/AdminUsersTable";
-import UserOrders from "./pages/Userorders";
-import AdminProductCreate from "./pages/AdminProductCreate";
-import AdminAllOrders from "./pages/AdminAllOrders";
-import UserCheckout from "./pages/UserCheckout";
-import ProductPage from "./pages/ProductPage";
-import AdminAllProducts from "./pages/AdminAllProducts";
-import UserSingleOrder from "./pages/UserSingleOrder";
-import AdminSingleOrderPage from "./pages/AdminSingleOrderPage";
+const HomePageUser = lazy(() => import("./pages/HomePageUser"));
+const ShoppingProgress = lazy(() => import("./pages/shoppingProgress"));
+const UserProfile = lazy(() => import("./pages/UserProfile"));
+const Login = lazy(() => import("./pages/Login"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const Register = lazy(() => import("./pages/Register"));
+const UserShopPage = lazy(() => import("./pages/UserShopPage"));
+const UserCard = lazy(() => import("./pages/UserCart").then(module => ({ default: module.UserCard })));
+const FavoritePage = lazy(() => import("./pages/FavoritePage"));
+const AdminUsersTable = lazy(() => import("./pages/AdminUsersTable"));
+const UserOrders = lazy(() => import("./pages/Userorders"));
+const AdminProductCreate = lazy(() => import("./pages/AdminProductCreate"));
+const AdminAllOrders = lazy(() => import("./pages/AdminAllOrders"));
+const UserCheckout = lazy(() => import("./pages/UserCheckout"));
+const ProductPage = lazy(() => import("./pages/ProductPage"));
+const AdminAllProducts = lazy(() => import("./pages/AdminAllProducts"));
+const UserSingleOrder = lazy(() => import("./pages/UserSingleOrder"));
+const AdminSingleOrderPage = lazy(() => import("./pages/AdminSingleOrderPage"));
 import PrivateRoute from "./layout/PrivateRoute";
-import NotFound from "./pages/NotFound";
-import AdminEditProduct from "./pages/AdmineditProduct";
+const NotFound = lazy(() => import("./pages/NotFound"));
+const AdminEditProduct = lazy(() => import("./pages/AdmineditProduct"));
 
 function App() {
   return (
     <>
+      <Suspense fallback={<div role="status" aria-live="polite" className="p-8 text-center">Loading page…</div>}>
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Login />} />
@@ -53,6 +55,7 @@ function App() {
           <Route path="*" element={<NotFound/>}/>
         </Route>
       </Routes>
+      </Suspense>
     </>
   );
 }
