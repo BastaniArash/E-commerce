@@ -23,9 +23,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchAdminDashboard = async () => {
       try {
-        const totalSalesRes = await getTotalSales();
-        const totalCustomersRes = await getTotalCustomers();
-        const totalOrdersRes = await getTotalOrders();
+        const [totalSalesRes, totalCustomersRes, totalOrdersRes] = await Promise.all([getTotalSales(), getTotalCustomers(), getTotalOrders()]);
         
         setSales(totalSalesRes.totalSales);
         setCustomers(totalCustomersRes.length);
@@ -42,7 +40,7 @@ const AdminDashboard = () => {
 
   return (
     <div className=" flex flex-col items-center max-w-[1584px] mx-auto gap-20 mt-10">
-      <div className="w-[75%] mx-auto grid grid-cols-1 md:grid-cols-3 gap-25 p-4">
+      <div className="w-[75%] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
         {admainDashboardCardDatas.map((card) => (
           <AdmainDashboardStatusCard {...card} key={card.id} />
         ))}

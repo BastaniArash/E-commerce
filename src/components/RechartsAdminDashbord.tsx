@@ -20,8 +20,9 @@ const AdminDashboard = () => {
         const totalSalesByDateRes: { _id: string; totalSales: number }[] = await getTotalSalesByDate();
 
         const sortedData = totalSalesByDateRes
-          .slice(2, 8)
+          .slice()
           .sort((a, b) => new Date(a._id).getTime() - new Date(b._id).getTime())
+          .slice(-6)
           .map((item) => ({
             month: item._id,
             sale: Math.round(item.totalSales),
@@ -53,7 +54,7 @@ const AdminDashboard = () => {
             <YAxis
               tickMargin={65}
               tick={{ dx: 10 }}
-              domain={[0, dataMax * 1.1]}
+              domain={[0, Math.max(1, dataMax * 1.1)]}
               orientation="right"
               axisLine={false}
               tickLine={false}

@@ -52,17 +52,14 @@ export default function AdminEditProduct() {
 
   // ✅ تابع برای استخراج نام فایل از URL کامل
   const extractFileName = (url: string): string => {
-    console.log('🔧 [extractFileName] Input URL:', url);
 
     // اگر URL کامل است، فقط نام فایل رو بگیر
     if (url.includes('http')) {
       const parts = url.split('/');
       const fileName = parts[parts.length - 1];
-      console.log('🔧 [extractFileName] Extracted fileName:', fileName);
       return fileName;
     }
 
-    console.log('🔧 [extractFileName] Already a fileName:', url);
     return url;
   };
 
@@ -78,15 +75,12 @@ export default function AdminEditProduct() {
         const data = await getSingleProducts(productId);
         if (!data) return;
 
-        console.log('🔵 [useEffect] Data received from server:', data);
-        console.log('🔵 [useEffect] Image URL from server:', data.image);
 
         // ذخیره عکس اصلی
         setOriginalImage(data.image);
         setImagePreview(data.image);
         setIsImageChanged(false);
 
-        console.log('🔵 [useEffect] originalImage set to:', data.image);
 
         // دریافت دسته‌بندی محصول
         let categoryId = data.category;
@@ -128,38 +122,26 @@ export default function AdminEditProduct() {
     }
 
     try {
-      console.log('🟢 [onSubmit] Starting submit...');
-      console.log('🟢 [onSubmit] isImageChanged:', isImageChanged);
-      console.log('🟢 [onSubmit] selectedFile:', selectedFile);
-      console.log('🟢 [onSubmit] originalImage:', originalImage);
 
       const dataToUpdate: Record<string, string | number | Blob> = { ...data };
 
       // فقط اگر کاربر عکس جدید انتخاب کرده باشد، آپلود کن
       if (isImageChanged && selectedFile instanceof File) {
-        console.log('🟡 [onSubmit] Image changed! Uploading new image...');
 
         const uploadRes = await uploadimage(selectedFile);
-        console.log('🟡 [onSubmit] Upload response:', uploadRes);
 
         const imageUrl = uploadRes?.image || uploadRes?.url || uploadRes;
-        console.log('🟡 [onSubmit] Extracted imageUrl:', imageUrl);
 
         // ✅ استخراج نام فایل
         dataToUpdate.image = extractFileName(imageUrl);
       } else {
-        console.log('🟣 [onSubmit] Image NOT changed! Using original image...');
-        console.log('🟣 [onSubmit] Original image URL:', originalImage);
 
         // ✅ استخراج نام فایل از URL اصلی
         dataToUpdate.image = extractFileName(originalImage);
       }
 
-      console.log('🔴 [onSubmit] Final dataToUpdate:', dataToUpdate);
-      console.log('🔴 [onSubmit] Final image to be sent:', dataToUpdate.image);
 
       const updateRes = await updateProduct(productId, dataToUpdate);
-      console.log('✅ [onSubmit] Update response:', updateRes);
 
       if (updateRes) {
         toast.success('محصول با موفقیت آپدیت شد ✅');
@@ -185,34 +167,28 @@ export default function AdminEditProduct() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    console.log('🟠 [handleImageChange] New image selected:', file.name);
 
     // علامت‌گذاری که عکس تغییر کرده
     setSelectedFile(file);
     setIsImageChanged(true);
 
-    console.log('🟠 [handleImageChange] isImageChanged set to: true');
 
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         setImagePreview(reader.result);
-        console.log('🟠 [handleImageChange] Preview set');
       }
     };
     reader.readAsDataURL(file);
   };
 
   const handleRemoveImage = () => {
-    console.log('🟤 [handleRemoveImage] Image removed by user');
-    console.log('🟤 [handleRemoveImage] Reverting to original image:', originalImage);
 
     // وقتی کاربر عکس رو حذف میکنه
     setImagePreview(null);
     setSelectedFile(null);
     setIsImageChanged(false);
 
-    console.log('🟤 [handleRemoveImage] isImageChanged set to: false');
   };
 
   const handleDeleteProduct = async () => {
@@ -223,7 +199,6 @@ export default function AdminEditProduct() {
 
     try {
       const res = await deleteProduct(productId);
-      console.log('🗑️ [handleDeleteProduct] Delete response:', res);
 
       if (res.status === 200) {
         toast.success('محصول با موفقیت پاک شد');

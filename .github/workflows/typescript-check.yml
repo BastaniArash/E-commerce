@@ -1,67 +1,27 @@
-name: TypeScript checks
-on:
-  push:
-    branches: [master, refactor/security-auth, refactor/typescript]
-  pull_request:
-    branches: [master, refactor/security-auth]
+name: Storefront checks
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run lint
-        if: success() || failure()
-      - name: Audit production dependencies
-        if: always()
-        run: npm audit --omit=dev --json
-        continue-on-error: true
-      - name: Audit all dependencies
-        if: always()
-        run: npm audit --json
-        continue-on-error: true
-  dependency-update-preview:
-    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm ci --ignore-scripts
-      - name: Apply non-forced audit fixes in temporary runner
-        run: npm audit fix --ignore-scripts
-        continue-on-error: true
+          node-version: '24'
+          cache: npm
       - run: npm ci
-      - run: npm run build
       - run: npm run lint
-        if: success() || failure()
-      - name: Report remaining vulnerabilities
-        if: always()
-        run: npm audit --json
-        continue-on-error: true
-      - name: Save candidate manifests
-        if: always()
-        uses: actions/upload-artifact@v4
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - uses: actions/upload-artifact@v4
         with:
-          name: dependency-update-candidate
-          path: |
-            package.json
-            package-lock.json
-      - name: Export candidate manifests for review
-        if: success()
-        run: |
-          echo CANDIDATE_PACKAGE_BEGIN
-          cat package.json
-          echo CANDIDATE_PACKAGE_END
-          echo CANDIDATE_LOCK_BEGIN
-          cat package-lock.json
-          echo CANDIDATE_LOCK_END
+          name: relay-storefront
+          path: dist/
+          if-no-files-found: error

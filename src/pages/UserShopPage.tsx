@@ -8,6 +8,8 @@ import Input from "../components/UI/Input";
 import type { Product, Category } from "../types/product";
 
 export default function UserShopPage() {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -23,7 +25,10 @@ export default function UserShopPage() {
         setProducts(data.products);
         setFilteredProducts(data.products);
       } catch (err) {
-        console.log("Error fetching products:", err);
+        console.error("Error fetching products:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
       }
     };
     fetchProducts();
@@ -87,8 +92,8 @@ export default function UserShopPage() {
   };
 
   return (
-    <div className="h-screen flex justify-center gap-2">
-      <div className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] h-[850px] ml-15 mt-4 flex flex-col gap-3 items-center w-[15%] rounded-xl ">
+    <div className="min-h-screen flex flex-col lg:flex-row justify-center gap-4 p-4">
+      <div className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] mt-4 flex flex-col gap-3 items-center w-full lg:w-64 shrink-0 p-4 rounded-xl ">
         <div className="w-[90%] flex flex-col gap-2">
           <div className="mt-4 px-2 py-3 rounded-full bg-[var(--color-white)] dark:bg-[var(--color-black)]">
             <p className="text-center text-black dark:text-[var(--color-white)]">
@@ -97,7 +102,7 @@ export default function UserShopPage() {
           </div>
         </div>
 
-        <div className="w-[80%] h-[500px] overflow-auto">
+        <div className="w-full max-h-64 overflow-auto">
           {filterOption.map((filter) => (
             <FilterUserShop
               key={filter._id}
@@ -144,7 +149,7 @@ export default function UserShopPage() {
         </div>
       </div>
 
-      <div className="flex flex-col w-[60%] gap-30">
+      <div className="flex flex-col w-full max-w-5xl gap-8">
         <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 mt-5">
           {paginatedProducts.map((product) => (
             <ProductsPageProductCard
@@ -166,7 +171,9 @@ export default function UserShopPage() {
             handlePageChange={handlePageChange}
           />
         )}
-        {paginatedProducts.length === 0 && (
+        {loading && <p role="status">Loading products…</p>}
+        {error && <p role="alert">Unable to load products. Please reload and try again.</p>}
+        {!loading && !error && paginatedProducts.length === 0 && (
           <div className="text-center text-pink-500 text-2xl">محصولی بر اساس فیلتر ها وجود ندارد</div>
         )}
       </div>

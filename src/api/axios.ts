@@ -2,7 +2,9 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { clearAuthSession } from "../context/authSession";
 
+
 const api = axios.create({
+  timeout: 10000,
   baseURL: import.meta.env.VITE_APP_BASE_URL,
   withCredentials: true,
   headers: {

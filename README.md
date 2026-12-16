@@ -1,274 +1,56 @@
-<div align="center">
+# Relay · Electronics storefront
 
-# 🛒 E-Commerce Platform
+A React 19 and TypeScript portfolio project by [Arash Bastani](https://www.linkedin.com/in/arash-bastani), a front-end developer based in the Netherlands.
 
-### Modern E-Commerce Application & Admin Dashboard
+Explore a small electronics shop in English, place an order in euros, then switch roles to fulfil it. The standalone build runs on a static host. All data stays in your browser.
 
-A React and TypeScript e-commerce application featuring
-a customer storefront, admin dashboard, REST API integration,
-and role-based client-side routing.
+![Relay storefront with featured phone, category filters and product cards](docs/storefront.webp)
 
-![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+[**Live Demo — Explore Relay**](https://arash-ecommerce.netlify.app/)
 
-[Features](#features) ·
-[Tech Stack](#tech-stack) ·
-[Installation](#getting-started) ·
-[Project Structure](#project-structure) ·
-[Author](#author)
+## Try both sides of an order
 
-</div>
+1. Filter by category, search for a product or sort by price. Save a favourite with the heart button.
+2. Add a product to your bag. Choose **Sign in to checkout** and **Try as customer**.
+3. Choose **Checkout** and **Place demo order**. The prefilled address is fictional. Refresh to check the order history.
+4. Choose **Profile → Sign out**, then **Sign in → Try as admin**. Mark the order paid and delivered, or edit the inventory.
+5. Choose **Reset demo** in the footer to restore the initial catalog and accounts.
 
----
+Use fictional details only. Registration, role checks and payment states are simulations. No money changes hands. Uploads are stored locally and limited to 300 KB per image.
 
-## Overview
+## Run locally
 
-This project is a front-end e-commerce application built
-with React, TypeScript, and Tailwind CSS.
+Use Node.js 24 and npm. The default build needs no environment file, credentials or running API.
 
-It combines a customer-facing online store with an
-administration panel for managing products, users,
-orders, and sales information.
-
-The project focuses on reusable components, API-driven
-interfaces, responsive layouts, and maintainable
-front-end architecture.
-
----
-
-## Features
-
-### 🛍️ Customer Storefront
-
-- User registration and login
-- Product browsing
-- Individual product detail pages
-- Shopping cart
-- Favorite products
-- Checkout interface
-- User profile
-- Order history and order details
-
-### 📊 Admin Dashboard
-
-- Sales dashboard and data visualization
-- Product listing and pagination
-- Product creation and editing
-- Product image upload
-- Category selection
-- User management interface
-- Order management
-- Individual order details
-
-### 🔐 Authentication & Navigation
-
-- Authentication flow
-- Protected user routes
-- Admin-only client-side routes
-- Dynamic routing
-- Custom 404 page
-
-### 🎨 User Interface
-
-- Responsive layouts
-- Reusable React components
-- Form handling
-- Toast notifications
-- Interactive data charts
-- Product sliders
-
----
-
-## Tech Stack
-
-### Front-End
-
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
-
-### Libraries & Development Tools
-
-| Technology | Purpose |
-| --- | --- |
-| React 19 | Component-based UI development |
-| TypeScript | Static typing |
-| Tailwind CSS 4 | Styling and responsive layouts |
-| React Router | Client-side navigation |
-| Axios | REST API communication |
-| React Hook Form | Form management |
-| Recharts | Data visualization |
-| React Hot Toast | User notifications |
-| React Icons | UI icons |
-| Swiper | Interactive sliders |
-| Vite | Development and build tooling |
-| ESLint | Code quality |
-
----
-
-## Project Structure
-
-```text
-E-commerce/
-├── public/
-├── src/
-│   ├── api/
-│   ├── assets/
-│   ├── components/
-│   ├── context/
-│   ├── layout/
-│   ├── pages/
-│   ├── App.tsx
-│   ├── index.css
-│   ├── main.tsx
-│   └── vite-env.d.ts
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── eslint.config.js
-├── vite.config.ts
-└── README.md
-```
-
-| Directory | Responsibility |
-| --- | --- |
-| api | API communication |
-| assets | Static assets |
-| components | Reusable UI components |
-| context | Shared application state |
-| layout | Layouts and route protection |
-| pages | Customer and admin pages |
-
----
-
-## Application Architecture
-
-```mermaid
-flowchart TD
-    A[React Application] --> B[React Router]
-    B --> C[Customer Storefront]
-    B --> D[Admin Dashboard]
-    C --> E[Reusable Components]
-    D --> E
-    C --> F[Context and API Layer]
-    D --> F
-    F --> G[REST API]
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 22.12+ recommended
-- npm
-- Git
-- Access to a compatible backend API
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/BastaniArash/E-commerce.git
+```sh
+git clone --branch refactor/frontend-portfolio https://github.com/BastaniArash/E-commerce.git
 cd E-commerce
-```
-
-### 2. Install dependencies
-
-```bash
 npm ci
-```
-
-### 3. Configure environment variables
-
-Create or update a `.env.local` file in the project root.
-
-```env
-VITE_APP_BASE_URL=https://your-backend-api-url
-```
-
-Replace the example URL with your actual backend API URL.
-
-The application requires a compatible backend API for
-authentication, products, orders, and dashboard data.
-
-Do not store private API keys or secrets in Vite
-environment variables.
-
-### 4. Start the development server
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal,
-typically:
+Open the local address printed by Vite. Use localhost or HTTPS for the browser cryptography APIs.
 
-```text
-http://localhost:5173
+## Verify changes
+
+```sh
+npm run lint
+npm run build
+npx playwright install chromium
+npm test
+npm audit
 ```
 
----
+Tests start a preview of the current production build on port 4173. Rebuild after source changes. On a Linux machine with compatible system Chromium, skip the browser download and run `CHROMIUM_PATH=/usr/bin/chromium npm test`.
 
-## Available Scripts
+The suite checks the mock API, keyboard navigation, storefront accessibility, mobile and desktop shopping journeys, account access, reviews and inventory changes. GitHub Actions also packages the verified build as `relay-storefront`.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Type-check and create a production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint |
+## Deploy on Netlify
 
----
+Import this repository and select **refactor/frontend-portfolio** as the deploy branch. Keep the project root as the base directory. The checked-in Netlify configuration selects Node 24, forces demo mode, builds with `npm run build` and publishes `dist`. No secrets are required. Enable continuous deployment for this branch if desired.
 
-## Technical Highlights
+After deployment, refresh `/products/1` directly and complete the order walkthrough. For another HTTPS host, publish the contents of `dist` at the site root and rewrite unknown routes to `/index.html` with status 200.
 
-This project demonstrates practical experience with:
+See [Technical notes](docs/architecture.md) for mode selection, data flow, trade-offs and coverage limits.
 
-- Component-based front-end architecture
-- TypeScript in React applications
-- REST API integration
-- Shared state using React Context
-- Client-side route protection
-- Form management
-- Dashboard data visualization
-- Product management interfaces
-- Responsive web development
-
----
-
-## Roadmap
-
-- [ ] Deploy a public live demo
-- [ ] Add application screenshots
-- [ ] Add automated tests
-- [ ] Improve accessibility
-- [ ] Improve loading and error states
-- [ ] Optimize performance
-- [ ] Configure CI/CD
-
----
-
-## Author
-
-### Arash Bastani
-
-Front-End Developer based in the Netherlands.
-
-Passionate about React, TypeScript, modern web
-development, and building intuitive digital experiences.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arash-bastani)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BastaniArash)
-
----
-
-<div align="center">
-
-⭐ If you find this project interesting, consider giving it a star!
-
-</div>
+[GitHub](https://github.com/BastaniArash) · [LinkedIn](https://www.linkedin.com/in/arash-bastani)
