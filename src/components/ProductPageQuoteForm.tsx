@@ -1,10 +1,9 @@
 import { useState } from "react";
-import Button from "./UI/Button";
 import SingleProductsAddComment from "./SingleProductsAddComment";
 import SingleProductsshowComments from "./SingleProductsshowComments";
 import SingleProductsRelated from "./SingleProductsrelated";
 
-function ProductPageQuoteForm({ id }) {
+function ProductPageQuoteForm({ id }: { id: string }) {
   const [detailCategory, setDetailCategory] = useState("comment");
   const handleCategori = (value: string) => {
     setDetailCategory(value);
