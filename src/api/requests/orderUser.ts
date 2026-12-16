@@ -11,7 +11,7 @@ export const getUserSingleOrder = async (id: string) => {
 };
 
 
-export const makeOrder = async (orderData) => {
+export const makeOrder = async (orderData: { orderItems: { _id: string; name: string; qty: number }[]; paymentMethod: string; shippingAddress: { address: string; city: string; postalCode: string } }) => {
   const response = await api.post("/orders", orderData);
   return response.data;
 };
