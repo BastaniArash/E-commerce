@@ -1,8 +1,9 @@
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
 import Button from "../components/UI/Button";
 import api from "../api/axios";
+import { setAuthSession } from "../context/authSession";
 import { useNavigate } from "react-router-dom";
 interface LoginFormData {
   email: string;
@@ -27,24 +28,20 @@ const Login = () => {
         email: data.email,
         password: data.password,
       });
-      if (response.data._id) {
-        localStorage.setItem("id", response.data._id);
-        localStorage.setItem("isAdmin", response.data.isAdmin);
-      }
-      if (response.status === 200) {
+      if (response.status === 200 && typeof response.data._id === "string" && response.data._id) {
+        setAuthSession(response.data._id, response.data.isAdmin === true || response.data.isAdmin === "true");
         toast.success(`خوش آمدید ${response.data.username} 🙂`);
         Navigate("/home");
+      } else {
+        toast.error("پاسخ ورود نامعتبر است");
       }
-      console.log(response.data);
-
-      console.log("فرم ورود ارسال شد:", data);
-    } catch (err) {
+    } catch {
       toast.error("خطا در ورود :( لطفاً مجدداً تلاش کنید");
     }
   };
 
-  const onInvalid = (formErrors) => {
-    Object.entries(formErrors).forEach(([key, err]) => {
+  const onInvalid = (formErrors: FieldErrors<LoginFormData>) => {
+    Object.entries(formErrors).forEach(([, err]) => {
       const msg = err?.message ?? "فیلد نامعتبر";
       toast.error(msg);
     });
@@ -75,7 +72,7 @@ const Login = () => {
             render={({ field }) => (
               <Input
                 {...field}
-                type="text"
+                type="email"
                 label="ایمیل"
                 placeholder="ایمیل خود را وارد نمایید"
                 className="w-full"
