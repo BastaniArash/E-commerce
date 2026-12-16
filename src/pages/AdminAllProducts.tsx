@@ -57,7 +57,7 @@ const AdminAllProducts: React.FC = () => {
               image={product.image}
               _id={product._id}
               name={product.name}
-              price={product.price}
+              price={String(product.price)}
               description={product.description}
               date={product.date}
               brand={product.brand}
