@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import ProductCard from "../components/UI/ProductCard";
 import { useFavContext } from "../context/useFavContext";
 const FavoritePage = () => {
