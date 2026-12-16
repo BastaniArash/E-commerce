@@ -26,9 +26,11 @@ export default function AdminDropDown() {
       await logOutUser();
       clearAuthSession();
       toast.success("با موفقیت از حساب خود خارج شدید");
-      navigate("/login", { replace: true });
     } catch {
-      toast.error("خروج از حساب با مشکل مواجه شد");
+      toast.error("خروج از سرور تأیید نشد؛ دسترسی محلی بسته شد");
+    } finally {
+      clearAuthSession();
+      navigate("/login", { replace: true });
     }
   };
 
