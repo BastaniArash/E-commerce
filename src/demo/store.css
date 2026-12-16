@@ -514,3 +514,22 @@ main > a:not(.solid) {
     aspect-ratio: 1.25;
   }
 }
+
+.portfolio-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1180px;
+  margin: 0 auto 16px;
+  padding: 10px 16px;
+  border: 1px solid #cce4dc;
+  border-radius: 12px;
+  background: #edf8f3;
+  color: #174b3b;
+  font-size: 0.875rem;
+}
+.portfolio-banner button { color: #174b3b; background: white; }
+footer a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .portfolio-banner { margin-inline: 16px; } }
