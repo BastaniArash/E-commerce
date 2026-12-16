@@ -1,3 +1,4 @@
+import { demoMode } from "../api/demoAdapter";
 import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
@@ -58,6 +59,7 @@ const Login = () => {
           ورود
         </h2>
 
+        {demoMode && <div className="mb-5 rounded-lg border p-3" dir="ltr"><p className="text-sm">Demo accounts (password: demo123)</p><p className="text-sm">customer@example.test</p><p className="text-sm">admin@example.test</p></div>}
         <div className="mb-5">
           <Controller
             name="email"
