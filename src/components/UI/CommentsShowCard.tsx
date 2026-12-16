@@ -1,6 +1,7 @@
+import type { ProductReview } from "../../types/product";
 import StarRating from "./StarRating";
 
-const CommentsShowCard = ({ comment }) => {
+const CommentsShowCard = ({ comment }: { comment: ProductReview }) => {
   return (
     <section className="p-4">
       {/* show comments card here   */}
