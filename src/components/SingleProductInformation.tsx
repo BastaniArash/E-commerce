@@ -10,7 +10,6 @@ import getProductCategory from "../api/requests/productCategory";
 import StarRating from "./UI/StarRating";
 import { useFavContext } from "../context/useFavContext";
 import { useCartContext } from "../context/useCartContext";
-import { Link } from "react-router-dom";
 type SingleProductInformationProps = {
   id: string;
 };
@@ -22,7 +21,6 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
   const [rating, setRating] = useState("");
   const [price, setPrice] = useState("");
   const [updatedAt, setupdatedAt] = useState("");
-  const [category, setCategory] = useState("");
   const [countInStock, setCountInStock] = useState("");
   const [numReviews, setnumReviews] = useState("");
   const [brand, setBrand] = useState("");
@@ -42,7 +40,6 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
         setupdatedAt(data.updatedAt);
         setnumReviews(data.numReviews);
         setCountInStock(data.countInStock);
-        setCategory(data.category);
         try {
           const brand = await getProductCategory(data.category);
           setBrand(brand.name);
