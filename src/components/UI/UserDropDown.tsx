@@ -4,14 +4,13 @@ import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { clearAuthSession } from "../../context/authSession";
 import { logOutUser } from "../../api/requests/logout";
-import { useFavContext } from "../../context/useFavContext";
 
 export default function UserDropDown() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const {clearFav} = useFavContext();
+
 
 
   const menuItems = [
@@ -25,11 +24,12 @@ export default function UserDropDown() {
     try {
       await logOutUser();
       clearAuthSession();
-      clearFav();
       toast.success("با موفقیت از حساب خود خارج شدید");
-      navigate("/login", { replace: true });
     } catch {
-      toast.error("خروج از حساب با مشکل مواجه شد");
+      toast.error("خروج از سرور تأیید نشد؛ دسترسی محلی بسته شد");
+    } finally {
+      clearAuthSession();
+      navigate("/login", { replace: true });
     }
   };
 
