@@ -16,7 +16,6 @@ type ProductCardProps = {
 };
 
 const ProductsPageProductCard = ({
-  key,
   id,
   image,
   title,
@@ -31,10 +30,11 @@ const ProductsPageProductCard = ({
   } | null>(null);
   const { fav, addToFav } = useFavContext();
 
-  const isFavorite = fav?.some((item: any) => item._id === id);
+  const isFavorite = fav?.some((item) => item._id === id);
 
   useEffect(() => {
     async function fetchCategory() {
+      if (!categoryId) { setCategory(null); return; }
       try {
         const data = await getProductCategory(categoryId);
         setCategory(data);
@@ -43,7 +43,7 @@ const ProductsPageProductCard = ({
       }
     }
     fetchCategory();
-  }, [brand]);
+  }, [categoryId]);
 
   return (
     <Link
