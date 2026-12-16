@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import toast from "react-hot-toast"; 
+import { clearAuthSession } from "../../context/authSession";
 import { logOutUser } from "../../api/requests/logout";
 
 
 export default function AdminDropDown() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const menuItems = [
     { id: 1, title: "داشبورد", to: "/admin/dashboard" },
@@ -18,20 +20,17 @@ export default function AdminDropDown() {
     { id: 6, title: "خروج از حساب", to: "/login" },
   ];
 
-  const handleDropDownClick = async (item) => {
-    if(item.title === "خروج از حساب"){
-      try{
-        const data = await logOutUser()
-        if(data.status === 200){
-          toast.success("با موفقیت از حساب خود خارج شدید")
-          localStorage.clear()
-        }
-        
-      } catch (err) {
-        toast.error("خروج از حساب با مشکل مواجه شد")
-      }
+  const handleDropDownClick = async (item: { id: number; title: string; to: string }) => {
+    if (item.to !== "/login") return;
+    try {
+      await logOutUser();
+      clearAuthSession();
+      toast.success("با موفقیت از حساب خود خارج شدید");
+      navigate("/login", { replace: true });
+    } catch {
+      toast.error("خروج از حساب با مشکل مواجه شد");
     }
-  }
+  };
 
   return (
     <div className="flex flex-col justify-center items-center gap-1.5  dark:text-white text-black relative">
@@ -53,9 +52,11 @@ export default function AdminDropDown() {
             <Link
               key={item.id}
               to={item.to}
-              onClick={() => {
-                handleDropDownClick(item)
-                setIsOpen(false)}}
+              onClick={(event) => {
+                if (item.to === "/login") event.preventDefault();
+                void handleDropDownClick(item);
+                setIsOpen(false);
+              }}
               className={`block text-right px-3 py-1.5 text-sm rounded-lg transition-colors w-full ${
                 location.pathname === item.to
                   ? "bg-pink-300 text-pink-900"
