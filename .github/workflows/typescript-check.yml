@@ -19,3 +19,11 @@ jobs:
       - run: npm run build
       - run: npm run lint
         if: success() || failure()
+      - name: Audit production dependencies
+        if: always()
+        run: npm audit --omit=dev --json
+        continue-on-error: true
+      - name: Audit all dependencies
+        if: always()
+        run: npm audit --json
+        continue-on-error: true
