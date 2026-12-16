@@ -1,7 +1,7 @@
+import type { Product } from "../../types/product";
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import '../../index.css';
-import Spinner from './Spinner';
 import toast from 'react-hot-toast';
 import { getAllProducts } from '../../api/requests/products';
 import { Navigation, Pagination } from 'swiper/modules';
@@ -12,7 +12,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 export default function App() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -43,9 +43,9 @@ export default function App() {
         className="mySwiper text-[var(--color-bg-dark)] dark:text-[var(--color-white)]"
       >
         {Array.isArray(products) &&
-          products.slice(0, 4).map((p: any) => (
-            <SwiperSlide key={p._id || p.id}>
-              <Link to={`/products/${p._id || p.id}`}>
+          products.slice(0, 4).map((p) => (
+            <SwiperSlide key={p._id}>
+              <Link to={`/products/${p._id}`}>
                 <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x] bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)]">
                   <div className="bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-lg flex flex-col overflow-hidden p-4">
                     <div className="w-xl bg-[var(--color-gray-lite)] dark:bg-[(var(--color-bg-dark))] flex justify-center items-center">
