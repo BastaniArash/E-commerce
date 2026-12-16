@@ -1,16 +1,15 @@
+import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
+import { useAuthSession } from "../context/authSession";
 
-export default function PrivateRoute({ children, adminOnly = false }) {
-  const isAdmin = localStorage.getItem("isAdmin") === "true";
+interface PrivateRouteProps {
+  children: ReactNode;
+  adminOnly?: boolean;
+}
 
-  const isLoggedIn = localStorage.getItem("id");
-
-  if (!isLoggedIn) {
-    return <Navigate to="/login" replace />;
-  }
-  if (!isAdmin && adminOnly) {
-    return <Navigate to="/not_found" replace />;
-  }
-
+export default function PrivateRoute({ children, adminOnly = false }: PrivateRouteProps) {
+  const session = useAuthSession();
+  if (session === "guest") return <Navigate to="/login" replace />;
+  if (adminOnly && session !== "admin") return <Navigate to="/not_found" replace />;
   return children;
 }
