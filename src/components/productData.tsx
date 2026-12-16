@@ -1,7 +1,7 @@
 export interface Product {
   name?: string;
   image?: string;
-  _id: number;
+  id: number;
   isFavorited?: boolean;
   sourceImage: string;
   productName: string;
