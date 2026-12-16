@@ -1,73 +1,275 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div align="center">
 
-Currently, two official plugins are available:
+# 🛒 E-Commerce Platform
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Modern E-Commerce Application & Admin Dashboard
 
-## React Compiler
+A React and TypeScript e-commerce application featuring
+a customer storefront, admin dashboard, REST API integration,
+and role-based client-side routing.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-## Expanding the ESLint configuration
+[Features](#features) ·
+[Tech Stack](#tech-stack) ·
+[Installation](#getting-started) ·
+[Project Structure](#project-structure) ·
+[Author](#author)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+</div>
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Overview
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+This project is a front-end e-commerce application built
+with React, TypeScript, and Tailwind CSS.
+
+It combines a customer-facing online store with an
+administration panel for managing products, users,
+orders, and sales information.
+
+The project focuses on reusable components, API-driven
+interfaces, responsive layouts, and maintainable
+front-end architecture.
+
+---
+
+## Features
+
+### 🛍️ Customer Storefront
+
+- User registration and login
+- Product browsing
+- Individual product detail pages
+- Shopping cart
+- Favorite products
+- Checkout interface
+- User profile
+- Order history and order details
+
+### 📊 Admin Dashboard
+
+- Sales dashboard and data visualization
+- Product listing and pagination
+- Product creation and editing
+- Product image upload
+- Category selection
+- User management interface
+- Order management
+- Individual order details
+
+### 🔐 Authentication & Navigation
+
+- Authentication flow
+- Protected user routes
+- Admin-only client-side routes
+- Dynamic routing
+- Custom 404 page
+
+### 🎨 User Interface
+
+- Responsive layouts
+- Reusable React components
+- Form handling
+- Toast notifications
+- Interactive data charts
+- Product sliders
+
+---
+
+## Tech Stack
+
+### Front-End
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+
+### Libraries & Development Tools
+
+| Technology | Purpose |
+| --- | --- |
+| React 19 | Component-based UI development |
+| TypeScript | Static typing |
+| Tailwind CSS 4 | Styling and responsive layouts |
+| React Router | Client-side navigation |
+| Axios | REST API communication |
+| React Hook Form | Form management |
+| Recharts | Data visualization |
+| React Hot Toast | User notifications |
+| React Icons | UI icons |
+| Swiper | Interactive sliders |
+| Vite | Development and build tooling |
+| ESLint | Code quality |
+
+---
+
+## Project Structure
+
+```text
+E-commerce/
+├── public/
+├── src/
+│   ├── api/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── layout/
+│   ├── pages/
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   └── vite-env.d.ts
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── eslint.config.js
+├── vite.config.ts
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Directory | Responsibility |
+| --- | --- |
+| api | API communication |
+| assets | Static assets |
+| components | Reusable UI components |
+| context | Shared application state |
+| layout | Layouts and route protection |
+| pages | Customer and admin pages |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Application Architecture
+
+```mermaid
+flowchart TD
+    A[React Application] --> B[React Router]
+    B --> C[Customer Storefront]
+    B --> D[Admin Dashboard]
+    C --> E[Reusable Components]
+    D --> E
+    C --> F[Context and API Layer]
+    D --> F
+    F --> G[REST API]
 ```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22.12+ recommended
+- npm
+- Git
+- Access to a compatible backend API
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/BastaniArash/E-commerce.git
+cd E-commerce
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure environment variables
+
+Create or update a `.env.local` file in the project root.
+
+```env
+VITE_APP_BASE_URL=https://your-backend-api-url
+```
+
+Replace the example URL with your actual backend API URL.
+
+The application requires a compatible backend API for
+authentication, products, orders, and dashboard data.
+
+Do not store private API keys or secrets in Vite
+environment variables.
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal,
+typically:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+
+---
+
+## Technical Highlights
+
+This project demonstrates practical experience with:
+
+- Component-based front-end architecture
+- TypeScript in React applications
+- REST API integration
+- Shared state using React Context
+- Client-side route protection
+- Form management
+- Dashboard data visualization
+- Product management interfaces
+- Responsive web development
+
+---
+
+## Roadmap
+
+- [ ] Deploy a public live demo
+- [ ] Add application screenshots
+- [ ] Add automated tests
+- [ ] Improve accessibility
+- [ ] Improve loading and error states
+- [ ] Optimize performance
+- [ ] Configure CI/CD
+
+---
+
+## Author
+
+### Arash Bastani
+
+Front-End Developer based in the Netherlands.
+
+Passionate about React, TypeScript, modern web
+development, and building intuitive digital experiences.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arash-bastani)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BastaniArash)
+
+---
+
+<div align="center">
+
+⭐ If you find this project interesting, consider giving it a star!
+
+</div>
