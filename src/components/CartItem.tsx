@@ -24,13 +24,14 @@ const CartItem = ({
   onDelete,
 }: CartItemProps) => {
 
-    const [categoryName, setCategoryName] = useState("");
+    const [categoryName, setCategoryName] = useState<{ name: string } | null>(null);
 
 
   const { image, name, price, category } = cards;
 
   useEffect(()=> {
     const fetchCategory = async () => {
+      if (!category) { setCategoryName(null); return; }
       try {
         const catRes = await getProductCategory(category)
         setCategoryName(catRes)
@@ -40,7 +41,7 @@ const CartItem = ({
       }
     }
     fetchCategory()
-  } , [])
+  } , [category])
 
   return (
     <div className="flex items-center justify-between gap-[32px] text-black dark:text-white">
@@ -52,7 +53,7 @@ const CartItem = ({
         />
         <div className="flex flex-col gap-2">
           <div className="text-[var(--color-pink-primary)] text-[18px]">{name}</div>
-          <div>{categoryName.name}</div>
+          <div>{categoryName?.name}</div>
           <div>{price.toLocaleString()}</div>
         </div>
       </div>
