@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
-import Button from "../UI/Button";
 import toast from "react-hot-toast";
+import { clearAuthSession } from "../../context/authSession";
 import { logOutUser } from "../../api/requests/logout";
 import { useFavContext } from "../../context/useFavContext";
 
 export default function UserDropDown() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const {clearFav} = useFavContext();
 
@@ -19,20 +20,16 @@ export default function UserDropDown() {
     { id: 3, title: "خروج از حساب", to: "/login" },
   ];
 
-  const handleDropDownClick = async (item) => {
-    console.log(545);
-
-    if (item.title === "خروج از حساب") {
-      try {
-        const data = await logOutUser();
-        if (data.status === 200) {
-          toast.success("با موفقیت از حساب خود خارج شدید");
-          localStorage.clear();
-          clearFav()
-        }
-      } catch (err) {
-        toast.error("خروج از حساب با مشکل مواجه شد");
-      }
+  const handleDropDownClick = async (item: { id: number; title: string; to: string }) => {
+    if (item.to !== "/login") return;
+    try {
+      await logOutUser();
+      clearAuthSession();
+      clearFav();
+      toast.success("با موفقیت از حساب خود خارج شدید");
+      navigate("/login", { replace: true });
+    } catch {
+      toast.error("خروج از حساب با مشکل مواجه شد");
     }
   };
 
@@ -59,8 +56,9 @@ export default function UserDropDown() {
           {menuItems.map((item) => (
             <Link
               key={item.id}
-              onClick={() => {
-                handleDropDownClick(item);
+              onClick={(event) => {
+                if (item.to === "/login") event.preventDefault();
+                void handleDropDownClick(item);
                 setIsOpen(false);
               }}
               to={item.to}
