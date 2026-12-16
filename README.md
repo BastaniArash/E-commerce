@@ -6,6 +6,8 @@ Explore a small electronics shop in English, place an order in euros, then switc
 
 ![Relay storefront with featured phone, category filters and product cards](docs/storefront.webp)
 
+[**Live Demo — Explore Relay**](https://arash-ecommerce.netlify.app/)
+
 ## Try both sides of an order
 
 1. Filter by category, search for a product or sort by price. Save a favourite with the heart button.
