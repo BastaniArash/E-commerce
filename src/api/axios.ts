@@ -1,5 +1,6 @@
 import axios from "axios";
 import toast from "react-hot-toast";
+import { clearAuthSession } from "../context/authSession";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_APP_BASE_URL,
@@ -29,9 +30,12 @@ api.interceptors.response.use(
       const status = error.response.status;
 
       if (status === 401) {
+        if (!/\/users\/auth\/?$/.test(error.config?.url ?? "") && error.config?.url !== "users/auth") {
+          clearAuthSession();
+        }
         toast.error("دسترسی غیرمجاز. لطفاً دوباره وارد شوید.");
       } else if (status === 400) {
-        toast.error("ایمیل تکراری. لطفا وارد حساب خود شوید");
+        toast.error("درخواست نامعتبر است. لطفاً اطلاعات را بررسی کنید");
       } else if (status === 404) {
         toast.error("موردی یافت نشد!");
       } else if (status >= 500) {
